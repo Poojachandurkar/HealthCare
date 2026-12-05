@@ -1,0 +1,669 @@
+/* =========================================================
+   CARECONNECT - RECEPTIONISTS PAGE
+   File: css/receptionists.css
+   ========================================================= */
+
+
+/* =========================================================
+   SEARCH BOX
+   ========================================================= */
+
+.receptionist-search-box {
+    position: relative;
+    width: 280px;
+}
+
+.receptionist-search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7b8d91;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.receptionist-search-box input {
+    width: 100%;
+    height: 44px;
+    padding: 0 15px 0 42px;
+
+    border: 1px solid #dcebea;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #12343b;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+.receptionist-search-box input::placeholder {
+    color: #9aa9ad;
+}
+
+.receptionist-search-box input:focus {
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.10);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.receptionist-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.receptionist-empty-state .empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e8f8f6;
+    color: #0f766e;
+
+    font-size: 28px;
+}
+
+.receptionist-empty-state h3 {
+    margin: 0 0 8px;
+
+    color: #12343b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.receptionist-empty-state p {
+    margin: 0 0 20px;
+
+    color: #7b8d91;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RECEPTIONIST MODAL
+   ========================================================= */
+
+.receptionist-modal {
+    position: fixed;
+
+    inset: 0;
+    z-index: 2000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(18, 52, 59, 0.55);
+
+    backdrop-filter: blur(4px);
+}
+
+.receptionist-modal.active {
+    display: flex;
+}
+
+
+/* =========================================================
+   MODAL CONTENT
+   ========================================================= */
+
+.receptionist-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(18, 52, 59, 0.20);
+
+    animation: receptionistModalOpen 0.25s ease;
+}
+
+@keyframes receptionistModalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.receptionist-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px 28px;
+
+    border-bottom: 1px solid #dcebea;
+}
+
+.receptionist-modal-header h2 {
+    margin: 0 0 5px;
+
+    color: #12343b;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.receptionist-modal-header p {
+    margin: 0;
+
+    color: #7b8d91;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.receptionist-modal-close {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f5fbfa;
+    color: #52677d;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: all 0.25s ease;
+}
+
+.receptionist-modal-close:hover {
+    background: #feecec;
+    color: #dc2626;
+    transform: rotate(5deg);
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+#receptionistForm {
+    padding: 28px;
+}
+
+.receptionist-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.receptionist-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.receptionist-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.receptionist-form-group label {
+    margin-bottom: 8px;
+
+    color: #12343b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT WRAPPER
+   ========================================================= */
+
+.receptionist-input-wrapper {
+    position: relative;
+}
+
+.receptionist-input-wrapper > i {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #7b8d91;
+
+    font-size: 14px;
+
+    pointer-events: none;
+}
+
+.receptionist-input-wrapper input,
+.receptionist-input-wrapper select,
+.receptionist-input-wrapper textarea {
+
+    width: 100%;
+
+    border: 1px solid #dcebea;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #12343b;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+.receptionist-input-wrapper input,
+.receptionist-input-wrapper select {
+    height: 46px;
+
+    padding: 0 14px 0 42px;
+}
+
+.receptionist-input-wrapper textarea {
+    min-height: 95px;
+
+    padding: 13px 14px 13px 42px;
+
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+   ========================================================= */
+
+.receptionist-input-wrapper input:focus,
+.receptionist-input-wrapper select:focus,
+.receptionist-input-wrapper textarea:focus {
+
+    border-color: #14b8a6;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 184, 166, 0.10);
+}
+
+.receptionist-input-wrapper input:focus + i {
+    color: #0f766e;
+}
+
+
+/* =========================================================
+   TEXTAREA ICON
+   ========================================================= */
+
+.receptionist-input-wrapper.textarea-wrapper > i {
+    top: 18px;
+    transform: none;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.receptionist-input-wrapper select {
+    appearance: auto;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   FORM MESSAGE
+   ========================================================= */
+
+.receptionist-form-message {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 12px 15px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.receptionist-form-message.success {
+    display: block;
+
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+
+    color: #15803d;
+}
+
+.receptionist-form-message.error {
+    display: block;
+
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.receptionist-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #dcebea;
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.receptionist-secondary-btn {
+    min-width: 100px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: 1px solid #dcebea;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #52677d;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.receptionist-secondary-btn:hover {
+    background: #f5fbfa;
+    border-color: #b9d8d5;
+    color: #12343b;
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.receptionist-primary-btn {
+    min-width: 160px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0f766e;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(15, 118, 110, 0.18);
+
+    transition: all 0.25s ease;
+}
+
+.receptionist-primary-btn:hover {
+    background: #0b5f59;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+}
+
+.receptionist-primary-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   TABLE STATUS
+   ========================================================= */
+
+.receptionist-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.receptionist-status.active {
+    background: #ecfdf5;
+    color: #15803d;
+}
+
+.receptionist-status.inactive {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   TABLE ACTION BUTTONS
+   ========================================================= */
+
+.receptionist-action-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.receptionist-action-btn {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.receptionist-edit-btn {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.receptionist-edit-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+}
+
+.receptionist-delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.receptionist-delete-btn:hover {
+    background: #fee2e2;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .receptionist-search-box {
+        width: 240px;
+    }
+
+    .receptionist-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .receptionist-form-group.full-width {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .receptionist-search-box {
+        width: 100%;
+    }
+
+    .card-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .receptionist-modal {
+        padding: 12px;
+    }
+
+    .receptionist-modal-content {
+        max-height: 94vh;
+        border-radius: 14px;
+    }
+
+    .receptionist-modal-header {
+        padding: 20px;
+    }
+
+    #receptionistForm {
+        padding: 20px;
+    }
+
+    .receptionist-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .receptionist-secondary-btn,
+    .receptionist-primary-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    .receptionist-modal-header h2 {
+        font-size: 18px;
+    }
+
+    .receptionist-modal-header p {
+        font-size: 12px;
+    }
+
+    .receptionist-form-grid {
+        gap: 16px;
+    }
+
+    .receptionist-empty-state {
+        padding: 40px 15px;
+    }
+
+    .receptionist-empty-state .empty-icon {
+        width: 60px;
+        height: 60px;
+
+        font-size: 23px;
+    }
+
+}

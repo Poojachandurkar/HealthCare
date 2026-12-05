@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Receptionists - CareConnect</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="css/receptionists.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<div class="page-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="page-sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h2>CareConnect</h2>
+                <span>Healthcare System</span>
+            </div>
+        </div>
+
+        <!-- User -->
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="sidebar-user-info">
+                <strong id="sidebarUserName">User</strong>
+                <span id="sidebarUserRole">Administrator</span>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <div class="nav-section">
+                <p class="nav-title">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="patients.html" class="nav-link">
+                    <i class="fa-solid fa-user-injured"></i>
+                    <span>Patients</span>
+                </a>
+
+                <a href="doctors.html" class="nav-link">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Doctors</span>
+                </a>
+
+                <a href="receptionists.html" class="nav-link active">
+                    <i class="fa-solid fa-headset"></i>
+                    <span>Receptionists</span>
+                </a>
+
+                <a href="appointments.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+            </div>
+
+
+            <div class="nav-section">
+
+                <p class="nav-title">MEDICAL</p>
+
+                <a href="medical-records.html" class="nav-link">
+                    <i class="fa-solid fa-file-medical"></i>
+                    <span>Medical Records</span>
+                </a>
+
+                <a href="prescriptions.html" class="nav-link">
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    <span>Prescriptions</span>
+                </a>
+
+                <a href="lab-reports.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Lab Reports</span>
+                </a>
+
+            </div>
+
+
+            <div class="nav-section">
+
+                <p class="nav-title">ACCOUNT</p>
+
+                <a href="profile.html" class="nav-link">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Logout -->
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                class="logout-btn"
+                id="logoutButton"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="page-main">
+
+        <!-- Header -->
+        <header class="page-header">
+
+            <div class="page-title-area">
+
+                <button
+                    type="button"
+                    class="page-menu-btn"
+                    id="pageMenuBtn"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Receptionists</h1>
+
+                    <p>
+                        Manage receptionists and their information
+                    </p>
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="page-btn page-btn-primary"
+                id="openReceptionistForm"
+            >
+                <i class="fa-solid fa-plus"></i>
+                Add Receptionist
+            </button>
+
+        </header>
+
+
+        <!-- ================= SEARCH CARD ================= -->
+        <section class="page-card">
+
+            <div class="card-top">
+
+                <div>
+                    <h2>Receptionist List</h2>
+
+                    <p>
+                        View and manage registered receptionists
+                    </p>
+                </div>
+
+                <div class="receptionist-search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="receptionistSearch"
+                        placeholder="Search receptionist..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= TABLE ================= -->
+            <div class="page-table-wrapper">
+
+                <table class="page-table">
+
+                    <thead>
+                        <tr>
+                            <th>Receptionist ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="receptionistsTableBody">
+
+                        <!-- Receptionists will be loaded by JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- Empty State -->
+                <div
+                    class="receptionist-empty-state"
+                    id="receptionistEmptyState"
+                    style="display: none;"
+                >
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h3>No Receptionists Found</h3>
+
+                    <p>
+                        There are no receptionists to display.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="page-btn page-btn-primary"
+                        id="emptyAddReceptionist"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add Receptionist
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= OVERLAY ================= -->
+
+<div
+    class="page-overlay"
+    id="pageOverlay"
+>
+</div>
+
+
+<!-- ================= RECEPTIONIST MODAL ================= -->
+
+<div
+    class="receptionist-modal"
+    id="receptionistModal"
+    aria-hidden="true"
+>
+
+    <div class="receptionist-modal-content">
+
+        <!-- Modal Header -->
+        <div class="receptionist-modal-header">
+
+            <div>
+                <h2 id="receptionistModalTitle">
+                    Add Receptionist
+                </h2>
+
+                <p>
+                    Enter receptionist information
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="receptionist-modal-close"
+                id="closeReceptionistForm"
+                aria-label="Close"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Form -->
+        <form id="receptionistForm">
+
+            <div class="receptionist-form-grid">
+
+                <!-- Name -->
+                <div class="receptionist-form-group">
+
+                    <label for="receptionistName">
+                        Full Name
+                    </label>
+
+                    <div class="receptionist-input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="receptionistName"
+                            name="name"
+                            placeholder="Enter full name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="receptionist-form-group">
+
+                    <label for="receptionistEmail">
+                        Email Address
+                    </label>
+
+                    <div class="receptionist-input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="receptionistEmail"
+                            name="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone -->
+                <div class="receptionist-form-group">
+
+                    <label for="receptionistPhone">
+                        Phone Number
+                    </label>
+
+                    <div class="receptionist-input-wrapper">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="receptionistPhone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="receptionist-form-group">
+
+                    <label for="receptionistPassword">
+                        Password
+                    </label>
+
+                    <div class="receptionist-input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="receptionistPassword"
+                            name="password"
+                            placeholder="Enter password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Address -->
+                <div class="receptionist-form-group full-width">
+
+                    <label for="receptionistAddress">
+                        Address
+                    </label>
+
+                    <div class="receptionist-input-wrapper textarea-wrapper">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <textarea
+                            id="receptionistAddress"
+                            name="address"
+                            rows="3"
+                            placeholder="Enter address"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Status -->
+                <div class="receptionist-form-group">
+
+                    <label for="receptionistStatus">
+                        Status
+                    </label>
+
+                    <div class="receptionist-input-wrapper">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <select
+                            id="receptionistStatus"
+                            name="status"
+                        >
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Message -->
+            <div
+                id="receptionistFormMessage"
+                class="receptionist-form-message"
+            ></div>
+
+
+            <!-- Buttons -->
+            <div class="receptionist-form-actions">
+
+                <button
+                    type="button"
+                    class="receptionist-secondary-btn"
+                    id="cancelReceptionistForm"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="receptionist-primary-btn"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Receptionist
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="js/pages.js"></script>
+<script src="js/receptionists.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Appointments | CareConnect</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="css/appointment.css">
+
+    <link rel="stylesheet"
+          href="css/pages.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="page-layout">
+
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+
+    <aside class="page-sidebar"
+           id="pageSidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h2>CareConnect</h2>
+                <span>Healthcare Management</span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar"
+                 id="sidebarUserAvatar">
+                U
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <strong id="sidebarUserName">
+                    User
+                </strong>
+
+                <span id="sidebarUserRole">
+                    Patient
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="patients.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-hospital-user"></i>
+
+                <span>Patients</span>
+
+            </a>
+
+
+            <a href="doctors.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <span>Doctors</span>
+
+            </a>
+
+
+            <a href="appointments.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>Appointments</span>
+
+            </a>
+
+
+            <p class="nav-title">
+                MEDICAL
+            </p>
+
+
+            <a href="medical-records.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                <span>Medical Records</span>
+
+            </a>
+
+
+            <a href="prescriptions.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                <span>Prescriptions</span>
+
+            </a>
+
+
+            <a href="lab-reports.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-flask"></i>
+
+                <span>Lab Reports</span>
+
+            </a>
+
+
+            <p class="nav-title">
+                ACCOUNT
+            </p>
+
+
+            <a href="profile.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-user-circle"></i>
+
+                <span>My Profile</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button type="button"
+                    class="logout-btn"
+                    id="pageLogoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+
+    <main class="page-main">
+
+
+        <header class="page-header">
+
+            <div class="page-title-area">
+
+                <button type="button"
+                        class="page-menu-btn"
+                        id="pageMenuBtn"
+                        aria-label="Open Menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Appointments
+                    </h1>
+
+                    <p>
+                        Schedule and manage doctor appointments
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                    class="page-btn page-btn-primary"
+                    id="bookAppointmentBtn">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+                <span>
+                    Book Appointment
+                </span>
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =========================================================
+             APPOINTMENT LIST
+        ========================================================== -->
+
+        <div class="page-card">
+
+            <div class="card-top">
+
+                <div>
+
+                    <h2>
+                        Appointment List
+                    </h2>
+
+                    <p>
+                        Upcoming and previous appointments
+                    </p>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="appointmentSearch"
+                            placeholder="Search appointments..."
+                            autocomplete="off">
+
+                    </div>
+
+
+                    <select
+                        class="filter-select"
+                        id="appointmentStatusFilter">
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================================
+                 TABLE
+            ========================================================== -->
+
+            <div class="page-table-wrapper">
+
+                <table class="page-table"
+                       id="appointmentsTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Patient</th>
+
+                            <th>Doctor</th>
+
+                            <th>Date</th>
+
+                            <th>Time</th>
+
+                            <th>Type</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="appointmentsTableBody">
+
+                        <tr id="appointmentsLoadingRow">
+
+                            <td colspan="7"
+                                class="table-loading">
+
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                Loading appointments...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     MOBILE OVERLAY
+========================================================== -->
+
+<div class="page-overlay"
+     id="pageOverlay">
+</div>
+
+
+
+<!-- =========================================================
+     ADD / EDIT APPOINTMENT MODAL
+========================================================== -->
+
+<div class="appointment-modal"
+     id="appointmentModal">
+
+    <div class="appointment-modal-content">
+
+
+        <div class="appointment-modal-header">
+
+            <div>
+
+                <h2 id="appointmentModalTitle">
+                    Add New Appointment
+                </h2>
+
+                <p id="appointmentModalSubtitle">
+                    Enter appointment information below
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="appointment-modal-close"
+                id="closeAppointmentForm"
+                aria-label="Close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================================================
+             FORM
+        ========================================================== -->
+
+        <form id="appointmentForm">
+
+            <input
+                type="hidden"
+                id="appointmentId"
+                name="appointmentId">
+
+
+            <div class="appointment-form-grid">
+
+
+                <!-- PATIENT -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentPatient">
+                        Patient Name
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <select
+                            id="appointmentPatient"
+                            name="patient"
+                            required>
+
+                            <option value="">
+                                Select Patient
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DOCTOR -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentDoctor">
+                        Doctor Name
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                        <select
+                            id="appointmentDoctor"
+                            name="doctor"
+                            required>
+
+                            <option value="">
+                                Select Doctor
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentDate">
+                        Appointment Date
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <input
+                            type="date"
+                            id="appointmentDate"
+                            name="date"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TIME -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentTime">
+                        Appointment Time
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <input
+                            type="time"
+                            id="appointmentTime"
+                            name="time"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TYPE -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentType">
+                        Appointment Type
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-stethoscope"></i>
+
+                        <select
+                            id="appointmentType"
+                            name="type"
+                            required>
+
+                            <option value="">
+                                Select Appointment Type
+                            </option>
+
+                            <option value="Consultation">
+                                Consultation
+                            </option>
+
+                            <option value="Follow-up">
+                                Follow-up
+                            </option>
+
+                            <option value="General Checkup">
+                                General Checkup
+                            </option>
+
+                            <option value="Emergency">
+                                Emergency
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="appointment-form-group">
+
+                    <label for="appointmentStatus">
+                        Appointment Status
+                    </label>
+
+                    <div class="appointment-input-wrapper">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <select
+                            id="appointmentStatus"
+                            name="status">
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Confirmed">
+                                Confirmed
+                            </option>
+
+                            <option value="Completed">
+                                Completed
+                            </option>
+
+                            <option value="Cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NOTES -->
+
+                <div class="appointment-form-group appointment-full-width">
+
+                    <label for="appointmentNotes">
+                        Appointment Notes
+                    </label>
+
+                    <div class="appointment-input-wrapper appointment-textarea-wrapper">
+
+                        <i class="fa-solid fa-notes-medical"></i>
+
+                        <textarea
+                            id="appointmentNotes"
+                            name="notes"
+                            rows="4"
+                            placeholder="Enter appointment notes..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="appointmentFormMessage"
+                class="appointment-form-message"
+                role="alert">
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="appointment-form-actions">
+
+                <button
+                    type="button"
+                    class="appointment-secondary-btn"
+                    id="cancelAppointmentForm">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="appointment-primary-btn"
+                    id="saveAppointmentBtn">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <span id="saveAppointmentBtnText">
+                        Add Appointment
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     VIEW APPOINTMENT MODAL
+========================================================== -->
+
+<div class="appointment-modal"
+     id="viewAppointmentModal">
+
+    <div class="appointment-modal-content appointment-view-content">
+
+
+        <div class="appointment-modal-header">
+
+            <div>
+
+                <h2>
+                    Appointment Details
+                </h2>
+
+                <p>
+                    View appointment information
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="appointment-modal-close"
+                id="closeViewAppointment"
+                aria-label="Close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <div class="appointment-details">
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Patient
+
+                </span>
+
+                <strong id="viewAppointmentPatient">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    Doctor
+
+                </span>
+
+                <strong id="viewAppointmentDoctor">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    Date
+
+                </span>
+
+                <strong id="viewAppointmentDate">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    Time
+
+                </span>
+
+                <strong id="viewAppointmentTime">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                    Appointment Type
+
+                </span>
+
+                <strong id="viewAppointmentType">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Status
+
+                </span>
+
+                <strong id="viewAppointmentStatus">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="appointment-detail-item appointment-detail-full">
+
+                <span class="appointment-detail-label">
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                    Notes
+
+                </span>
+
+                <p id="viewAppointmentNotes">
+                    No notes available.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="appointment-form-actions">
+
+            <button
+                type="button"
+                class="appointment-secondary-btn"
+                id="closeViewAppointmentBtn">
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     DELETE / CANCEL CONFIRMATION MODAL
+========================================================== -->
+
+<div class="appointment-modal"
+     id="deleteAppointmentModal">
+
+    <div class="appointment-modal-content appointment-confirm-content">
+
+
+        <div class="appointment-confirm-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+
+        <h2>
+            Cancel Appointment?
+        </h2>
+
+
+        <p id="deleteAppointmentMessage">
+            Are you sure you want to cancel this appointment?
+        </p>
+
+
+        <div class="appointment-form-actions">
+
+            <button
+                type="button"
+                class="appointment-secondary-btn"
+                id="cancelDeleteAppointment">
+
+                No, Keep It
+
+            </button>
+
+
+            <button
+                type="button"
+                class="appointment-danger-btn"
+                id="confirmDeleteAppointment">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Yes, Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script src="js/pages.js"></script>
+
+<script src="js/appointments.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareConnect | Healthcare Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>CareConnect</h2>
+                <span>Healthcare Management</span>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html" class="nav-login">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+            </a>
+            <a href="register.html" class="nav-register">
+                Register
+            </a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </header>
+
+
+    <!-- ================= MOBILE MENU ================= -->
+    <div class="mobile-menu" id="mobileMenu">
+
+        <button class="close-menu" id="closeMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="mobile-logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>CareConnect</span>
+        </div>
+
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#about">
+            <i class="fa-solid fa-circle-info"></i>
+            About
+        </a>
+
+        <a href="#services">
+            <i class="fa-solid fa-stethoscope"></i>
+            Services
+        </a>
+
+        <a href="#contact">
+            <i class="fa-solid fa-envelope"></i>
+            Contact
+        </a>
+
+        <a href="login.html">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+        </a>
+
+        <a href="register.html">
+            <i class="fa-solid fa-user-plus"></i>
+            Register
+        </a>
+
+    </div>
+
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-shield-heart"></i>
+                Smart & Secure Healthcare
+            </div>
+
+            <h1>
+                Your Health,
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Manage patients, doctors, appointments, medical records,
+                prescriptions and laboratory reports in one secure healthcare
+                management system.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="register.html" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Get Started
+                </a>
+
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+                </a>
+
+            </div>
+
+            <div class="hero-features">
+
+                <div>
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Qualified Doctors</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Easy Appointments</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Secure Records</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO MEDICAL CARD -->
+
+        <div class="hero-visual">
+
+            <div class="medical-card">
+
+                <div class="medical-card-header">
+
+                    <div>
+                        <span class="small-text">
+                            Today's Overview
+                        </span>
+
+                        <h3>Healthcare Dashboard</h3>
+                    </div>
+
+                    <div class="dashboard-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="health-stats">
+
+                    <div class="stat-box">
+                        <div class="stat-icon patients">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <span>Patients</span>
+                            <strong>1,250+</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-box">
+                        <div class="stat-icon doctors">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+
+                        <div>
+                            <span>Doctors</span>
+                            <strong>85+</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-box">
+                        <div class="stat-icon appointments">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Appointments</span>
+                            <strong>320+</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-box">
+                        <div class="stat-icon reports">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+
+                        <div>
+                            <span>Medical Records</span>
+                            <strong>2,800+</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="appointment-preview">
+
+                    <div class="preview-title">
+                        <h4>Upcoming Appointment</h4>
+                        <span>Today</span>
+                    </div>
+
+                    <div class="doctor-preview">
+
+                        <div class="doctor-avatar">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+
+                        <div>
+                            <strong>Dr. Medical Specialist</strong>
+                            <span>General Physician</span>
+                        </div>
+
+                        <div class="appointment-time">
+                            <i class="fa-regular fa-clock"></i>
+                            10:30 AM
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Floating notification -->
+
+            <div class="floating-card notification-card">
+
+                <div class="notification-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <div>
+                    <strong>Appointment Confirmed</strong>
+                    <span>Your appointment is scheduled.</span>
+                </div>
+
+            </div>
+
+            <!-- Floating health card -->
+
+            <div class="floating-card health-card">
+
+                <div class="health-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <strong>Health Records</strong>
+                    <span>Secure & Organized</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="about">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                <i class="fa-solid fa-circle-info"></i>
+                ABOUT SYSTEM
+            </span>
+
+            <h2>
+                Complete Healthcare
+                <span>Management</span>
+            </h2>
+
+            <p>
+                CareConnect provides a centralized platform for managing
+                healthcare information efficiently and securely.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="about-card">
+
+                <div class="about-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <h3>Centralized Records</h3>
+
+                <p>
+                    Store and manage patient medical information,
+                    prescriptions and laboratory reports in one place.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="about-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <h3>Appointment Management</h3>
+
+                <p>
+                    Schedule, manage and track appointments between
+                    patients and doctors easily.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="about-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <h3>Secure Access</h3>
+
+                <p>
+                    Role-based access allows patients, doctors and
+                    administrators to access relevant information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services section" id="services">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                <i class="fa-solid fa-stethoscope"></i>
+                OUR SERVICES
+            </span>
+
+            <h2>
+                Everything You Need
+                <span>In One Place</span>
+            </h2>
+
+            <p>
+                Manage the complete healthcare workflow from a single platform.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-hospital-user"></i>
+                </div>
+
+                <h3>Patient Management</h3>
+
+                <p>
+                    Create and manage patient profiles, personal details,
+                    allergies and medical information.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <h3>Doctor Management</h3>
+
+                <p>
+                    Manage doctors, specializations, qualifications,
+                    availability and consultation details.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <h3>Appointments</h3>
+
+                <p>
+                    Book, confirm, update and cancel appointments
+                    between patients and doctors.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <h3>Medical Records</h3>
+
+                <p>
+                    Maintain diagnosis, symptoms, treatment and
+                    medical history securely.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+
+                <h3>Prescriptions</h3>
+
+                <p>
+                    Manage prescribed medicines, dosage, frequency
+                    and treatment instructions.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+
+                <h3>Laboratory Reports</h3>
+
+                <p>
+                    Store laboratory test results, normal ranges,
+                    report dates and doctor remarks.
+                </p>
+
+                <a href="login.html">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+
+        <div class="cta-content">
+
+            <div class="cta-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h2>
+                Ready to Manage Healthcare Smarter?
+            </h2>
+
+            <p>
+                Create your account and experience a simple,
+                organized and secure healthcare management system.
+            </p>
+
+            <a href="register.html" class="btn btn-white">
+                Create Account
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact section" id="contact">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                <i class="fa-solid fa-envelope"></i>
+                CONTACT
+            </span>
+
+            <h2>
+                Get In
+                <span>Touch</span>
+            </h2>
+
+            <p>
+                Have questions about the healthcare management system?
+            </p>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h4>Location</h4>
+                        <p>Healthcare Management Center</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@careconnect.com</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <h3>Healthcare at Your Fingertips</h3>
+
+                <p>
+                    Our system is designed to simplify healthcare
+                    administration and improve information management.
+                </p>
+
+                <div class="contact-points">
+
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Easy to use
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Secure data
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Organized records
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Fast management
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>CareConnect</h2>
+                        <span>Healthcare Management</span>
+                    </div>
+                </div>
+
+                <p>
+                    A centralized healthcare management system
+                    designed for patients, doctors and administrators.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="index.html">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Account</h4>
+
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CareConnect Healthcare Management System.
+                All Rights Reserved.
+            </p>
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const closeMenu = document.getElementById("closeMenu");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.add("show");
+        });
+
+        closeMenu.addEventListener("click", () => {
+            mobileMenu.classList.remove("show");
+        });
+
+        document.querySelectorAll(".mobile-menu a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.remove("show");
+            });
+        });
+
+    </script>
+
+</body>
+</html>

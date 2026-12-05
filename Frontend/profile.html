@@ -1,0 +1,519 @@
+<!-- =========================================================
+     FILE: Frontend/profile.html
+========================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CareConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page-layout">
+
+    <aside class="page-sidebar" id="pageSidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+            </div>
+
+            <div>
+
+                <h2>CareConnect</h2>
+
+                <span>
+                    Healthcare Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+                U
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <strong id="sidebarUserName">
+                    User
+                </strong>
+
+                <span id="sidebarUserRole">
+                    Patient
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+            <a href="dashboard.html" class="nav-link">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Dashboard
+
+            </a>
+
+            <a href="patients.html" class="nav-link">
+
+                <i class="fa-solid fa-hospital-user"></i>
+
+                Patients
+
+            </a>
+
+            <a href="doctors.html" class="nav-link">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                Doctors
+
+            </a>
+
+            <a href="appointments.html" class="nav-link">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Appointments
+
+            </a>
+
+
+            <p class="nav-title">
+                MEDICAL
+            </p>
+
+            <a href="medical-records.html" class="nav-link">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                Medical Records
+
+            </a>
+
+            <a href="prescriptions.html" class="nav-link">
+
+                <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                Prescriptions
+
+            </a>
+
+            <a href="lab-reports.html" class="nav-link">
+
+                <i class="fa-solid fa-flask"></i>
+
+                Lab Reports
+
+            </a>
+
+
+            <p class="nav-title">
+                ACCOUNT
+            </p>
+
+            <a href="profile.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-user-circle"></i>
+
+                My Profile
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-btn"
+                    id="pageLogoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="page-main">
+
+        <header class="page-header">
+
+            <div class="page-title-area">
+
+                <button class="page-menu-btn"
+                        id="pageMenuBtn">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <h1>My Profile</h1>
+
+                    <p>
+                        Manage your personal information
+                    </p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="profile-layout">
+
+
+            <!-- Profile Summary -->
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    U
+                </div>
+
+
+                <h2 id="profileName">
+                    User
+                </h2>
+
+
+                <p>
+                    CareConnect User
+                </p>
+
+
+                <span class="profile-role"
+                      id="profileRole">
+
+                    Patient
+
+                </span>
+
+            </div>
+
+
+            <!-- Profile Form -->
+
+            <div class="profile-form-card">
+
+                <h2>
+                    Personal Information
+                </h2>
+
+
+                <div id="pageMessage"
+                     style="display:none;">
+                </div>
+
+
+                <form class="page-form"
+                      id="profileForm">
+
+
+                    <div class="form-grid">
+
+
+                        <div>
+
+                            <label for="profileFormName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileFormName"
+                                name="name"
+                                placeholder="Enter your full name">
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="profileEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                name="email"
+                                placeholder="Enter email">
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="profilePhone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="profilePhone"
+                                name="phone"
+                                placeholder="Enter phone number">
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="profileGender">
+                                Gender
+                            </label>
+
+                            <select
+                                id="profileGender"
+                                name="gender">
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option>
+                                    Male
+                                </option>
+
+                                <option>
+                                    Female
+                                </option>
+
+                                <option>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="profileDob">
+                                Date of Birth
+                            </label>
+
+                            <input
+                                type="date"
+                                id="profileDob"
+                                name="dateOfBirth">
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="profileBloodGroup">
+                                Blood Group
+                            </label>
+
+                            <select
+                                id="profileBloodGroup"
+                                name="bloodGroup">
+
+                                <option value="">
+                                    Select Blood Group
+                                </option>
+
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group-full">
+
+                            <label for="profileAddress">
+                                Address
+                            </label>
+
+                            <textarea
+                                id="profileAddress"
+                                name="address"
+                                placeholder="Enter your address">
+                            </textarea>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            class="page-btn page-btn-light">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="page-btn page-btn-primary">
+
+                            <i class="fa-solid fa-save"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="page-overlay"
+     id="pageOverlay">
+</div>
+
+
+<script src="js/pages.js"></script>
+
+
+<script>
+
+    /* Load existing user information
+       into profile form */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            if (typeof currentUser === "object" &&
+                currentUser) {
+
+                const name =
+                    currentUser.name ||
+                    currentUser.fullName ||
+                    "";
+
+                const email =
+                    currentUser.email ||
+                    "";
+
+                const phone =
+                    currentUser.phone ||
+                    "";
+
+
+                const nameInput =
+                    document.getElementById(
+                        "profileFormName"
+                    );
+
+                const emailInput =
+                    document.getElementById(
+                        "profileEmail"
+                    );
+
+                const phoneInput =
+                    document.getElementById(
+                        "profilePhone"
+                    );
+
+
+                if (nameInput) {
+                    nameInput.value = name;
+                }
+
+                if (emailInput) {
+                    emailInput.value = email;
+                }
+
+                if (phoneInput) {
+                    phoneInput.value = phone;
+                }
+
+            }
+
+
+            const profileForm =
+                document.getElementById(
+                    "profileForm"
+                );
+
+
+            if (profileForm) {
+
+                profileForm.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        showPageMessage(
+                            "Profile changes will be saved through the backend."
+                        );
+
+                    }
+                );
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

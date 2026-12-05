@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CareConnect Healthcare Management Dashboard">
+
+    <title>Dashboard | CareConnect</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ======================================
+         SIDEBAR
+         ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h2>CareConnect</h2>
+                <span>Healthcare Management</span>
+            </div>
+        </div>
+
+
+        <!-- User -->
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar" id="sidebarAvatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="sidebar-user-info">
+                <strong id="sidebarUserName">
+                    User
+                </strong>
+
+                <span id="sidebarUserRole">
+                    Patient
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <span>Dashboard</span>
+            </a>
+
+
+            <a href="patients.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-hospital-user"></i>
+
+                <span>Patients</span>
+            </a>
+
+
+            <a href="doctors.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <span>Doctors</span>
+            </a>
+
+
+            <a href="appointments.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>Appointments</span>
+            </a>
+
+
+            <p class="nav-title">MEDICAL</p>
+
+
+            <a href="medical-records.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                <span>Medical Records</span>
+            </a>
+
+
+            <a href="prescriptions.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                <span>Prescriptions</span>
+            </a>
+
+
+            <a href="lab-reports.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-flask"></i>
+
+                <span>Lab Reports</span>
+            </a>
+
+
+            <p class="nav-title">ACCOUNT</p>
+
+
+            <a href="profile.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-user-circle"></i>
+
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-btn"
+                    id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================
+         MAIN CONTENT
+         ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- Top Header -->
+
+        <header class="dashboard-header">
+
+            <div class="header-left">
+
+                <button class="menu-btn"
+                        id="menuBtn">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Welcome back, 
+                        <strong id="headerUserName">
+                            User
+                        </strong>!
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button class="notification-btn"
+                        title="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="header-profile">
+
+                    <div class="header-avatar"
+                         id="headerAvatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="headerProfileName">
+                            User
+                        </strong>
+
+                        <span id="headerProfileRole">
+                            Patient
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             WELCOME BANNER
+             ====================================== -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    <i class="fa-solid fa-sun"></i>
+                    Good to see you!
+                </span>
+
+                <h2>
+                    Your Health, Our Priority
+                </h2>
+
+                <p>
+                    Manage your healthcare information,
+                    appointments and medical records
+                    from one secure place.
+                </p>
+
+                <a href="appointments.html"
+                   class="welcome-btn">
+
+                    <i class="fa-solid fa-calendar-plus"></i>
+
+                    Book Appointment
+
+                </a>
+
+            </div>
+
+
+            <div class="welcome-icon">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STATISTICS
+             ====================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- Patients -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon patients-icon">
+                    <i class="fa-solid fa-hospital-user"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <span>Total Patients</span>
+
+                    <h3 id="totalPatients">
+                        0
+                    </h3>
+
+                    <small>
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Healthcare records
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Doctors -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon doctors-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <span>Total Doctors</span>
+
+                    <h3 id="totalDoctors">
+                        0
+                    </h3>
+
+                    <small>
+                        <i class="fa-solid fa-user-md"></i>
+                        Available specialists
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Appointments -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon appointments-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <span>Appointments</span>
+
+                    <h3 id="totalAppointments">
+                        0
+                    </h3>
+
+                    <small>
+                        <i class="fa-solid fa-calendar"></i>
+                        Total appointments
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pending -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon pending-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <span>Pending</span>
+
+                    <h3 id="pendingAppointments">
+                        0
+                    </h3>
+
+                    <small>
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        Awaiting confirmation
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             QUICK ACTIONS
+             ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Quick Actions</h2>
+
+                    <p>
+                        Frequently used healthcare services
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <a href="patients.html"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <div>
+                        <h3>Add Patient</h3>
+
+                        <p>
+                            Register a new patient
+                        </p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="appointments.html"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+
+                    <div>
+                        <h3>Book Appointment</h3>
+
+                        <p>
+                            Schedule a doctor visit
+                        </p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="medical-records.html"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-file-medical"></i>
+                    </div>
+
+                    <div>
+                        <h3>Medical Records</h3>
+
+                        <p>
+                            View health information
+                        </p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+
+                <a href="lab-reports.html"
+                   class="quick-card">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+
+                    <div>
+                        <h3>Lab Reports</h3>
+
+                        <p>
+                            Check laboratory reports
+                        </p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right arrow"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             LOWER DASHBOARD
+             ====================================== -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- Recent Appointments -->
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Recent Appointments</h2>
+
+                        <p>
+                            Latest scheduled appointments
+                        </p>
+
+                    </div>
+
+                    <a href="appointments.html"
+                       class="view-all">
+
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="appointmentsTable">
+
+                            <tr>
+                                <td colspan="4"
+                                    class="empty-row">
+
+                                    No appointments available
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Upcoming -->
+
+            <section class="dashboard-card upcoming-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Upcoming</h2>
+
+                        <p>
+                            Next appointments
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="upcomingAppointments"
+                     class="upcoming-list">
+
+                    <div class="empty-upcoming">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <p>
+                            No upcoming appointments
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 CareConnect Healthcare Management System.
+                All rights reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Overlay for mobile sidebar -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"></div>
+
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

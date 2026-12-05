@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctors | CareConnect</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Common Pages CSS -->
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Doctors Page CSS -->
+    <link rel="stylesheet" href="css/doctors.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="page-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="page-sidebar" id="pageSidebar">
+
+
+        <!-- Logo -->
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+
+                <h2>CareConnect</h2>
+
+                <span>
+                    Healthcare Management
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- User -->
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+                U
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <strong id="sidebarUserName">
+                    User
+                </strong>
+
+                <span id="sidebarUserRole">
+                    Patient
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="patients.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-hospital-user"></i>
+
+                Patients
+
+            </a>
+
+
+            <a href="doctors.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                Doctors
+
+            </a>
+
+
+            <a href="appointments.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Appointments
+
+            </a>
+
+
+            <p class="nav-title">
+                MEDICAL
+            </p>
+
+
+            <a href="medical-records.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                Medical Records
+
+            </a>
+
+
+            <a href="prescriptions.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                Prescriptions
+
+            </a>
+
+
+            <a href="lab-reports.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-flask"></i>
+
+                Lab Reports
+
+            </a>
+
+
+            <p class="nav-title">
+                ACCOUNT
+            </p>
+
+
+            <a href="profile.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-user-circle"></i>
+
+                My Profile
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- Logout -->
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-btn"
+                    id="logoutButton">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="page-main">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <header class="page-header">
+
+
+            <div class="page-title-area">
+
+
+                <!-- Mobile Menu -->
+
+                <button class="page-menu-btn"
+                        id="pageMenuBtn">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Doctors
+                    </h1>
+
+                    <p>
+                        Manage doctors and medical specialists
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Add Doctor -->
+
+            <button class="page-btn page-btn-primary"
+                    id="openDoctorForm">
+
+                <i class="fa-solid fa-plus"></i>
+
+                <span>
+                    Add Doctor
+                </span>
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             DOCTOR LIST CARD
+        ================================================== -->
+
+        <section class="page-card">
+
+
+            <!-- Card Header -->
+
+            <div class="card-top">
+
+
+                <div>
+
+                    <h2>
+                        Doctor List
+                    </h2>
+
+                    <p>
+                        View and manage registered doctors
+                    </p>
+
+                </div>
+
+
+                <!-- Search -->
+
+                <div class="doctor-search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="doctorSearch"
+                        placeholder="Search doctors..."
+                        autocomplete="off">
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DOCTOR TABLE
+            ================================================== -->
+
+            <div class="page-table-wrapper">
+
+
+                <table class="page-table"
+                       id="doctorsTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Doctor ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Specialization
+                            </th>
+
+                            <th>
+                                Phone
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Experience
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="doctorsTableBody">
+
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="empty-state">
+
+                                <i class="fa-solid fa-user-doctor"></i>
+
+                                <span>
+                                    No doctors found.
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     MOBILE OVERLAY
+========================================================= -->
+
+<div class="page-overlay"
+     id="pageOverlay">
+</div>
+
+
+
+<!-- =========================================================
+     ADD DOCTOR MODAL
+========================================================= -->
+
+<div class="doctor-modal"
+     id="doctorModal">
+
+
+    <div class="doctor-modal-content">
+
+
+        <!-- Modal Header -->
+
+        <div class="doctor-modal-header">
+
+
+            <div>
+
+                <h2>
+                    Add New Doctor
+                </h2>
+
+                <p>
+                    Enter doctor information below
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="doctor-modal-close"
+                id="closeDoctorForm"
+                aria-label="Close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- Doctor Form -->
+
+        <form id="doctorForm">
+
+
+            <div class="doctor-form-grid">
+
+
+                <!-- Doctor Name -->
+
+                <div class="doctor-form-group">
+
+                    <label for="doctorName">
+                        Doctor Name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                        <input
+                            type="text"
+                            id="doctorName"
+                            name="name"
+                            required
+                            placeholder="Enter doctor name">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Specialization -->
+
+                <div class="doctor-form-group">
+
+                    <label for="specialization">
+                        Specialization
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-stethoscope"></i>
+
+                        <input
+                            type="text"
+                            id="specialization"
+                            name="specialization"
+                            required
+                            placeholder="e.g. Cardiologist">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Phone -->
+
+                <div class="doctor-form-group">
+
+                    <label for="doctorPhone">
+                        Phone
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="doctorPhone"
+                            name="phone"
+                            required
+                            placeholder="Enter phone number">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Email -->
+
+                <div class="doctor-form-group">
+
+                    <label for="doctorEmail">
+                        Email
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="doctorEmail"
+                            name="email"
+                            required
+                            placeholder="Enter email address">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Experience -->
+
+                <div class="doctor-form-group">
+
+                    <label for="doctorExperience">
+                        Experience
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <input
+                            type="number"
+                            id="doctorExperience"
+                            name="experience"
+                            min="0"
+                            required
+                            placeholder="Years">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Consultation Fee -->
+
+                <div class="doctor-form-group">
+
+                    <label for="doctorFee">
+                        Consultation Fee
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                        <input
+                            type="number"
+                            id="doctorFee"
+                            name="fee"
+                            min="0"
+                            placeholder="Consultation fee">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- About Doctor -->
+
+                <div class="doctor-form-group full-width">
+
+                    <label for="doctorAbout">
+                        About Doctor
+                    </label>
+
+                    <textarea
+                        id="doctorAbout"
+                        name="about"
+                        rows="4"
+                        placeholder="Enter doctor description"></textarea>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Form Message -->
+
+            <div id="doctorFormMessage"
+                 class="doctor-form-message">
+            </div>
+
+
+
+            <!-- Form Actions -->
+
+            <div class="doctor-form-actions">
+
+
+                <button
+                    type="button"
+                    class="doctor-secondary-btn"
+                    id="cancelDoctorForm">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="doctor-primary-btn">
+
+                    <i class="fa-solid fa-save"></i>
+
+                    Save Doctor
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="js/pages.js"></script>
+
+<script src="js/doctors.js"></script>
+
+
+</body>
+
+</html>
